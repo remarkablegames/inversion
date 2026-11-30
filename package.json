@@ -1,9 +1,6 @@
 {
   "name": "inversion",
   "version": "1.4.4",
-  "description": "A template for building Phaser platformer games.",
-  "author": "Mark <mark@remarkablemark.org>",
-  "source": "public/index.html",
   "scripts": {
     "build": "npm run clean && vite build",
     "bundle": "scripts/bundle.sh",
@@ -38,6 +35,5 @@
     "vite": "8.4.0",
     "vite-plugin-html": "3.2.2"
   },
-  "private": true,
-  "license": "MIT"
+  "private": true
 }
