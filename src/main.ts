@@ -3,14 +3,11 @@ import Phaser from 'phaser';
 import { color } from './data';
 import scenes from './scenes';
 
-/**
- * https://photonstorm.github.io/phaser3-docs/Phaser.Types.Core.html#.GameConfig
- */
 new Phaser.Game({
   width: 1280, // 32px * 40 tiles
   height: 640, // 32px * 20 tiles
   title: 'Inversion',
-  url: 'https://remarkablegames.org/inversion/',
+  url: import.meta.env.VITE_APP_HOMEPAGE,
   version: import.meta.env.VITE_APP_VERSION,
   scene: scenes,
   physics: {
