@@ -84,7 +84,11 @@ export default class Main extends Phaser.Scene {
       key.image.tiles,
     )!;
 
-    this.groundLayer = map.createLayer('Ground', tiles)!;
+    this.groundLayer = map.createLayer(
+      'Ground',
+      tiles,
+    ) as Phaser.Tilemaps.TilemapLayer;
+
     this.spawnPlayers(map);
     this.overlapPlayers(this.playerA, this.playerB);
 
