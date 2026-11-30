@@ -20,7 +20,7 @@ export const key = {
 
   scene: {
     boot: 'boot',
-    main: 'main',
+    game: 'game',
   },
 
   spritesheet: {

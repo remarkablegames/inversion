@@ -10,7 +10,7 @@ import { PlayerType } from '../sprites';
 
 export default class Boot extends Phaser.Scene {
   constructor() {
-    super({ key: key.scene.boot });
+    super(key.scene.boot);
   }
 
   preload() {
@@ -31,7 +31,7 @@ export default class Boot extends Phaser.Scene {
   }
 
   create() {
-    this.scene.start(key.scene.main, {
+    this.scene.start(key.scene.game, {
       activePlayer: PlayerType.A,
       level: this.getLevel(),
     });

@@ -1,4 +1,4 @@
 import Boot from './Boot';
-import Main from './Main';
+import Game from './Game';
 
-export default [Boot, Main];
+export default [Boot, Game];

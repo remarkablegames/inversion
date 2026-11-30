@@ -5,7 +5,7 @@ import { AudioKey, color, key, levels } from '../data';
 import { Player, PlayerType } from '../sprites';
 import { sendEvent } from '../utils/analytics';
 
-export default class Main extends Phaser.Scene {
+export default class Game extends Phaser.Scene {
   private activePlayer: PlayerType = PlayerType.A;
   private groundLayer!: Phaser.Tilemaps.TilemapLayer;
   private isPlayerDead!: boolean;
@@ -23,7 +23,7 @@ export default class Main extends Phaser.Scene {
   private tilemapKey!: string;
 
   constructor() {
-    super({ key: key.scene.main });
+    super(key.scene.game);
   }
 
   /**
@@ -43,7 +43,7 @@ export default class Main extends Phaser.Scene {
       this.levelStartTime = Date.now();
     } else {
       // restart at level 1 when there are no more levels
-      this.scene.start(key.scene.main, {
+      this.scene.start(key.scene.game, {
         activePlayer: this.activePlayer,
         level: 1,
       });
@@ -245,7 +245,7 @@ export default class Main extends Phaser.Scene {
           level,
           time: Date.now() - this.levelStartTime,
         });
-        this.scene.start(key.scene.main, {
+        this.scene.start(key.scene.game, {
           activePlayer: this.activePlayer,
           level: level + 1,
         });
