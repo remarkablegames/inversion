@@ -13,8 +13,8 @@ type Cursors = Record<
 >;
 
 export enum PlayerType {
-  'A' = 'A',
-  'B' = 'B',
+  A = 'A',
+  B = 'B',
 }
 
 export class Player extends Phaser.Physics.Arcade.Sprite {
