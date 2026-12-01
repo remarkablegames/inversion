@@ -182,6 +182,34 @@ export default class Game extends Phaser.Scene {
     if (!this.music) {
       this.playMusic();
     }
+
+    // preload the next level while this one is played
+    this.preloadNextLevel();
+  }
+
+  /**
+   * Preloads the next level's map and music in the background.
+   */
+  private preloadNextLevel() {
+    const nextLevelData = levels[this.levelData.level];
+    if (!nextLevelData) {
+      return;
+    }
+
+    const nextLevel = this.levelData.level + 1;
+    const tilemapKey = `${key.tilemap.map}${String(nextLevel)}`;
+    if (!this.cache.tilemap.exists(tilemapKey)) {
+      this.load.tilemapTiledJSON(tilemapKey, nextLevelData.json);
+    }
+
+    const musicKey = key.audio[nextLevelData.music];
+    if (!this.cache.audio.exists(musicKey)) {
+      this.load.audio(musicKey, audio[nextLevelData.music].href);
+    }
+
+    if (this.load.list.size > 0) {
+      this.load.start();
+    }
   }
 
   /**
