@@ -1,11 +1,26 @@
 # Changelog
 
-## [1.4.4](https://github.com/remarkablegames/inversion/compare/v1.4.3...v1.4.4) (2025-07-26)
+## [1.5.0](https://github.com/remarkablegames/inversion/compare/v1.4.4...v1.5.0) (2026-12-01)
 
+### Features
+
+- **audio:** add mp3 fallback for ogg audio loading ([900f1a9](https://github.com/remarkablegames/inversion/commit/900f1a9e8f33abc952a1bde0bc969c34259f8aa3))
+- set background color to black ([fff8d95](https://github.com/remarkablegames/inversion/commit/fff8d95709a22f415ede2e58a1618a7a0e9520d7))
+
+### Bug Fixes
+
+- set spike body collision box ([68d9368](https://github.com/remarkablegames/inversion/commit/68d9368f57921748d88a1ad592d2e8a4887eefb4))
+
+### Performance Improvements
+
+- **audio:** compress ogg and add mp3 ([37d6d11](https://github.com/remarkablegames/inversion/commit/37d6d11a4c6009c089c2dcb6222f80299312026e))
+- preload next level in the background ([416d977](https://github.com/remarkablegames/inversion/commit/416d9774b9f2500cc54d258b3917d5972281c980))
+
+## [1.4.4](https://github.com/remarkablegames/inversion/compare/v1.4.3...v1.4.4) (2025-07-26)
 
 ### Build System
 
-* migrate from parcel to vite ([928875d](https://github.com/remarkablegames/inversion/commit/928875d41838a491d81230acffced0036dfe086c))
+- migrate from parcel to vite ([928875d](https://github.com/remarkablegames/inversion/commit/928875d41838a491d81230acffced0036dfe086c))
 
 ## [1.4.3](https://github.com/remarkablegames/inversion/compare/v1.4.2...v1.4.3) (2025-07-26)
 

@@ -1,6 +1,6 @@
 {
   "name": "inversion",
-  "version": "1.4.4",
+  "version": "1.5.0",
   "scripts": {
     "build": "npm run clean && vite build",
     "bundle": "bash scripts/bundle.sh",
