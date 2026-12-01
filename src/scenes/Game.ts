@@ -3,7 +3,7 @@ import Phaser from 'phaser';
 import { COLOR, KEY, LEVELS, TILE } from '../constants';
 import { Player, PlayerType } from '../sprites';
 import type { AudioKey } from '../types';
-import { sendEvent } from '../utils/analytics';
+import { analytics } from '../utils';
 
 export default class Game extends Phaser.Scene {
   private activePlayer: PlayerType = PlayerType.A;
@@ -39,7 +39,7 @@ export default class Game extends Phaser.Scene {
         ...levelData,
         level,
       };
-      sendEvent('level_start', { level });
+      analytics.send('level_start', { level });
       this.levelStartTime = Date.now();
     } else {
       // restart at level 1 when there are no more levels
@@ -171,7 +171,7 @@ export default class Game extends Phaser.Scene {
 
     // restart
     inputKeyboard.on('keydown-R', () => {
-      sendEvent('level_start', {
+      analytics.send('level_start', {
         level: this.levelData.level,
         restart: 'input',
         time: Date.now() - this.levelStartTime,
@@ -251,7 +251,7 @@ export default class Game extends Phaser.Scene {
     this.sound.play(KEY.AUDIO.WIN, { rate: 1.5, volume: 0.5 });
     this.playerA.toggleInversion();
     this.playerB.toggleInversion();
-    sendEvent('invert', { level: this.levelData.level });
+    analytics.send('invert', { level: this.levelData.level });
   }
 
   /**
@@ -284,7 +284,7 @@ export default class Game extends Phaser.Scene {
       () => {
         this.sound.play(KEY.AUDIO.WIN, { rate: 3, volume: 0.5 });
         const { level } = this.levelData;
-        sendEvent('level_end', {
+        analytics.send('level_end', {
           level,
           time: Date.now() - this.levelStartTime,
         });
@@ -387,7 +387,7 @@ export default class Game extends Phaser.Scene {
           level: this.levelData.level,
         });
 
-        sendEvent('level_start', {
+        analytics.send('level_start', {
           level: this.levelData.level,
           restart: 'dead',
           time: Date.now() - this.levelStartTime,

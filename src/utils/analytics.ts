@@ -14,9 +14,11 @@ type EventName =
  *
  * @see https://developers.google.com/tag-platform/gtagjs/reference/events
  */
-export function sendEvent(
+export function send(
   eventName: EventName,
   eventParams?: Record<string, string | number>,
 ) {
-  gtag('event', eventName, eventParams);
+  if (typeof window.gtag === 'function') {
+    gtag('event', eventName, eventParams);
+  }
 }
