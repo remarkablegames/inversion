@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 
-import { type AudioKey, color, key, levels } from '../data';
+import { color, key, levels, TILE } from '../data';
 import { Player, PlayerType } from '../sprites';
 import { sendEvent } from '../utils/analytics';
 
@@ -11,7 +11,7 @@ export default class Game extends Phaser.Scene {
   private levelData!: {
     level: number;
     json: string;
-    music: AudioKey;
+    music: key.AudioKey;
     text: string;
   };
   private levelStartTime!: number;
@@ -106,7 +106,7 @@ export default class Game extends Phaser.Scene {
     this.spikeGroup = this.physics.add.staticGroup();
     const boxGroup = this.physics.add.group();
     this.groundLayer.forEachTile((tile) => {
-      if (tile.index === 77) {
+      if (tile.index === TILE.SPIKE) {
         const spike = this.spikeGroup.create(
           tile.getCenterX(),
           tile.getCenterY(),

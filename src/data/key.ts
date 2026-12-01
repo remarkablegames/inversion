@@ -1,4 +1,4 @@
-const audio = {
+export const audio = {
   A1: 'A1',
   A2: 'A2',
   A3: 'A3',
@@ -17,25 +17,21 @@ const audio = {
 
 export type AudioKey = keyof typeof audio;
 
-export const key = {
-  audio,
+export const image = {
+  box: 'box',
+  spike: 'spike',
+  tiles: 'tiles',
+} as const;
 
-  image: {
-    box: 'box',
-    spike: 'spike',
-    tiles: 'tiles',
-  },
+export const scene = {
+  boot: 'boot',
+  game: 'game',
+} as const;
 
-  scene: {
-    boot: 'boot',
-    game: 'game',
-  },
+export const spritesheet = {
+  player: 'player',
+} as const;
 
-  spritesheet: {
-    player: 'player',
-  },
-
-  tilemap: {
-    map: 'map',
-  },
+export const tilemap = {
+  map: 'map',
 } as const;

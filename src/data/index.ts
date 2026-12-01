@@ -1,3 +1,4 @@
 export * from './color';
-export * from './key';
+export * as key from './key';
 export * from './levels';
+export * as TILE from './tile';
