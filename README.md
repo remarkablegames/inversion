@@ -11,11 +11,17 @@
 
 This game was made for the [Global Game Jam 2022](https://globalgamejam.org/2022/games/inversion-7), where the theme was **duality**. Read the [blog post](https://remarkablegames.org/posts/inversion/).
 
-Play the game on:
+Play in your browser:
 
 - [itch.io](https://remarkablegames.itch.io/inversion)
 - [Newgrounds](https://www.newgrounds.com/portal/view/831514)
 - [remarkablegames](https://remarkablegames.org/inversion/)
+
+Or download for desktop:
+
+- [Windows](https://github.com/remarkablegames/inversion/releases/latest/download/windows.zip)
+- [macOS](https://github.com/remarkablegames/inversion/releases/latest/download/macos.zip)
+- [Linux](https://github.com/remarkablegames/inversion/releases/latest/download/linux.zip)
 
 ## How to Play
 
