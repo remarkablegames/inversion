@@ -1,32 +1,50 @@
 <!doctype html>
-<html lang="en-US">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" href="favicon.ico" />
+    <link rel="apple-touch-icon" href="logo192.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#1d212d" />
     <meta
       name="description"
       content="Inversion is a 2D platformer puzzle game where two players must come together to win."
     />
-
-    <!--
-      https://replit.com/@remarkablemark/Inversion-logo
-    -->
-    <link rel="apple-touch-icon" href="logo192.png" />
+    <meta
+      property="og:image"
+      content="https://remarkablegames.org/inversion/screenshot.png"
+    />
 
     <!--
       manifest.json provides metadata used when your web app is installed on a
       user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
     -->
     <link rel="manifest" href="manifest.json" />
-
-    <meta
-      property="og:image"
-      content="https://raw.githubusercontent.com/remarkablegames/inversion/master/public/screenshot.png"
-    />
-
     <link rel="stylesheet" href="src/style.css" />
+
+    <!--
+      GitHub Corners. See https://github.com/remarkablemark/github-corners
+    -->
+    <% if (process.env.BUNDLE !== 'true') { %>
+    <script
+      src="https://unpkg.com/github-corners/dist/embed.min.js"
+      data-href="https://github.com/remarkablegames/inversion"
+      data-target="_blank"
+      async
+      defer
+    ></script>
+    <style>
+      .github-corner > svg {
+        opacity: 0.5;
+        transition: opacity 0.4s;
+      }
+      .github-corner:hover > svg {
+        opacity: 1;
+      }
+    </style>
+    <% } %>
 
     <title>Inversion | remarkablegames</title>
   </head>
@@ -49,6 +67,5 @@
     ></script>
 
     <script type="module" src="src/main.ts"></script>
-    <script type="module" src="src/utils/github-corners.ts"></script>
   </body>
 </html>
