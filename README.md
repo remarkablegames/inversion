@@ -9,10 +9,11 @@
 
 🔳 **Inversion** is a platformer puzzle where two players must come together to win.
 
-This game was made for the [Global Game Jam 2022](https://globalgamejam.org/2022/games/inversion-7), where the theme was **duality**. Read the [blog post](https://remarkablegames.org/posts/inversion/).
+This game was made for the [Global Game Jam 2022](https://globalgamejam.org/2022/games/inversion-7), where the theme was **duality**. Read the [blog post](https://remarkablegames.org/posts/inversion/) or watch the [YouTube video](https://youtu.be/V3I0JGlrtHk).
 
 Play in your browser:
 
+- [Wavedash](https://wavedash.com/games/inversion)
 - [itch.io](https://remarkablegames.itch.io/inversion)
 - [Newgrounds](https://www.newgrounds.com/portal/view/831514)
 - [remarkablegames](https://remarkablegames.org/inversion/)
