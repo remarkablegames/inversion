@@ -17,6 +17,20 @@ Play the game on:
 - [Newgrounds](https://www.newgrounds.com/portal/view/831514)
 - [remarkablegames](https://remarkablegames.org/inversion/)
 
+## How to Play
+
+- Move with WASD / arrows keys
+- Press **Spacebar** or **I** to invert the player
+- Press **R** to restart the level
+- Avoid spikes and don't fall off the screen
+- Beat the level by having both players come together
+
+## Features
+
+- 16 hand-crafted levels with increasing difficulty
+- Background music and sound effects
+- Minimalist pixel art
+
 ## Credits
 
 - [benox3](https://github.com/benox3) - Programmer, Level Designer, Artist
