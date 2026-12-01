@@ -112,19 +112,24 @@ export default class Game extends Phaser.Scene {
           tile.getCenterY(),
           key.image.spike,
         ) as Phaser.Physics.Arcade.Sprite;
-        spike.setTint(color.redHex);
 
         // The map has spikes rotated in Tiled (z key), so parse out that angle to the correct body placement
         spike.rotation = tile.rotation;
-        const spikeBody = spike.body;
-        if (spikeBody instanceof Phaser.Physics.Arcade.Body) {
-          if (spike.angle === 0) {
+        const spikeBody = spike.body as Phaser.Physics.Arcade.StaticBody;
+        spike.setTint(color.redHex);
+
+        switch (spike.angle) {
+          case 0:
             spikeBody.setSize(32, 6).setOffset(0, 26);
-          } else if (spike.angle === -90) {
+            break;
+
+          case -90:
             spikeBody.setSize(6, 32).setOffset(26, 0);
-          } else if (spike.angle === 90) {
+            break;
+
+          case 90:
             spikeBody.setSize(6, 32).setOffset(0, 0);
-          }
+            break;
         }
 
         this.groundLayer.removeTileAt(tile.x, tile.y);
