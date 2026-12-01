@@ -15,8 +15,6 @@ export const audio = {
   win: 'win',
 } as const;
 
-export type AudioKey = keyof typeof audio;
-
 export const image = {
   box: 'box',
   spike: 'spike',

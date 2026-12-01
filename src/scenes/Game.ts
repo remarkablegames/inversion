@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 
 import { color, key, levels, TILE } from '../data';
 import { Player, PlayerType } from '../sprites';
+import type { AudioKey } from '../types';
 import { sendEvent } from '../utils/analytics';
 
 export default class Game extends Phaser.Scene {
@@ -11,7 +12,7 @@ export default class Game extends Phaser.Scene {
   private levelData!: {
     level: number;
     json: string;
-    music: key.AudioKey;
+    music: AudioKey;
     text: string;
   };
   private levelStartTime!: number;
