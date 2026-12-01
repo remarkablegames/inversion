@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/remarkablegames/inversion/master/public/screenshot.png" alt="Inversion">
+  <img src="public/screenshot.png" alt="Inversion">
 </p>
 
 # Inversion
@@ -7,14 +7,14 @@
 [![release](https://img.shields.io/github/v/release/remarkablegames/inversion)](https://github.com/remarkablegames/inversion/releases)
 [![build](https://github.com/remarkablegames/inversion/actions/workflows/build.yml/badge.svg)](https://github.com/remarkablegames/inversion/actions/workflows/build.yml)
 
-<kbd>Inversion</kbd> is a 2D platformer puzzle game where two players must come together to win.
+🔳 **Inversion** is a platformer puzzle where two players must come together to win.
 
-This game was made for the [Global Game Jam 2022](https://globalgamejam.org/2022/games/inversion-7), in which the theme was `duality`. The game was bootstrapped from [`phaser-platformer`](https://github.com/remarkablegames/phaser-platformer). Read the [blog post](https://remarkablegames.org/posts/inversion/).
+This game was made for the [Global Game Jam 2022](https://globalgamejam.org/2022/games/inversion-7), where the theme was **duality**. Read the [blog post](https://remarkablegames.org/posts/inversion/).
 
 Play the game on:
 
 - [itch.io](https://remarkablegames.itch.io/inversion)
-- [newgrounds](https://www.newgrounds.com/portal/view/831514)
+- [Newgrounds](https://www.newgrounds.com/portal/view/831514)
 - [remarkablegames](https://remarkablegames.org/inversion/)
 
 ## Credits
@@ -79,7 +79,7 @@ Your game is ready to be deployed!
 
 Builds the game and packages it into a Zip file in the `dist` folder.
 
-Your game can be uploaded to your server, [Itch.io](https://itch.io/), [Newgrounds](https://www.newgrounds.com/), etc.
+Your game can be uploaded to your server, [itch.io](https://itch.io/), etc.
 
 ## License
 
