@@ -1,3 +1,3 @@
-import { key } from '../data';
+import { KEY } from '../constants';
 
-export type AudioKey = keyof typeof key.audio;
+export type AudioKey = keyof typeof KEY.AUDIO;

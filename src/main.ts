@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 
-import { color } from './data';
+import { COLOR } from './constants';
 import scenes from './scenes';
 
 new Phaser.Game({
@@ -21,7 +21,7 @@ new Phaser.Game({
     },
   },
   disableContextMenu: import.meta.env.PROD,
-  backgroundColor: color.black,
+  backgroundColor: COLOR.black,
   scale: {
     mode: Phaser.Scale.FIT,
     autoCenter: Phaser.Scale.CENTER_BOTH,

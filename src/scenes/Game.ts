@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 
-import { color, key, levels, TILE } from '../data';
+import { COLOR, KEY, LEVELS, TILE } from '../constants';
 import { Player, PlayerType } from '../sprites';
 import type { AudioKey } from '../types';
 import { sendEvent } from '../utils/analytics';
@@ -23,7 +23,7 @@ export default class Game extends Phaser.Scene {
   private tilemapKey!: string;
 
   constructor() {
-    super(key.scene.game);
+    super(KEY.SCENE.GAME);
   }
 
   /**
@@ -31,7 +31,7 @@ export default class Game extends Phaser.Scene {
    */
   init(data: { level: number; activePlayer: PlayerType }) {
     const { level } = data;
-    const levelData = levels[level - 1];
+    const levelData = LEVELS[level - 1];
     this.activePlayer = data.activePlayer;
 
     if (levelData) {
@@ -43,7 +43,7 @@ export default class Game extends Phaser.Scene {
       this.levelStartTime = Date.now();
     } else {
       // restart at level 1 when there are no more levels
-      this.scene.start(key.scene.game, {
+      this.scene.start(KEY.SCENE.GAME, {
         activePlayer: this.activePlayer,
         level: 1,
       });
@@ -54,10 +54,10 @@ export default class Game extends Phaser.Scene {
    * Preloads map and music.
    */
   preload() {
-    this.tilemapKey = `${key.tilemap.map}${String(this.levelData.level)}`;
+    this.tilemapKey = `${KEY.TILEMAP.MAP}${String(this.levelData.level)}`;
     this.load.tilemapTiledJSON(this.tilemapKey, this.levelData.json);
     this.load.audio(
-      key.audio[this.levelData.music],
+      KEY.AUDIO[this.levelData.music],
       `audio/${this.levelData.music}.ogg`,
     );
   }
@@ -76,12 +76,12 @@ export default class Game extends Phaser.Scene {
       0,
       map.widthInPixels,
       map.heightInPixels * 2,
-      color.whiteHex,
+      COLOR.whiteHex,
     );
 
     const tiles = map.addTilesetImage(
       '0x72-industrial-tileset-32px-extruded',
-      key.image.tiles,
+      KEY.IMAGE.TILES,
     );
     if (!tiles) {
       throw new Error('Failed to add tileset image');
@@ -111,13 +111,13 @@ export default class Game extends Phaser.Scene {
         const spike = this.spikeGroup.create(
           tile.getCenterX(),
           tile.getCenterY(),
-          key.image.spike,
+          KEY.IMAGE.SPIKE,
         ) as Phaser.Physics.Arcade.Sprite;
 
         // The map has spikes rotated in Tiled (z key), so parse out that angle to the correct body placement
         spike.rotation = tile.rotation;
         const spikeBody = spike.body as Phaser.Physics.Arcade.StaticBody;
-        spike.setTint(color.redHex);
+        spike.setTint(COLOR.redHex);
 
         switch (spike.angle) {
           case 0:
@@ -140,9 +140,9 @@ export default class Game extends Phaser.Scene {
         const box = boxGroup.create(
           tile.getCenterX(),
           tile.getCenterY(),
-          key.image.box,
+          KEY.IMAGE.BOX,
         ) as Phaser.Physics.Arcade.Sprite;
-        box.setFriction(1).setTint(color.blueHex);
+        box.setFriction(1).setTint(COLOR.blueHex);
         this.groundLayer.removeTileAt(tile.x, tile.y);
       }
     });
@@ -176,7 +176,7 @@ export default class Game extends Phaser.Scene {
         restart: 'input',
         time: Date.now() - this.levelStartTime,
       });
-      this.sound.play(key.audio.win, { rate: 50, volume: 0.5 });
+      this.sound.play(KEY.AUDIO.WIN, { rate: 50, volume: 0.5 });
       this.scene.restart({
         activePlayer: this.activePlayer,
         level: this.levelData.level,
@@ -196,18 +196,18 @@ export default class Game extends Phaser.Scene {
    * Preloads the next level's map and music in the background.
    */
   private preloadNextLevel() {
-    const nextLevelData = levels[this.levelData.level];
+    const nextLevelData = LEVELS[this.levelData.level];
     if (!nextLevelData) {
       return;
     }
 
     const nextLevel = this.levelData.level + 1;
-    const tilemapKey = `${key.tilemap.map}${String(nextLevel)}`;
+    const tilemapKey = `${KEY.TILEMAP.MAP}${String(nextLevel)}`;
     if (!this.cache.tilemap.exists(tilemapKey)) {
       this.load.tilemapTiledJSON(tilemapKey, nextLevelData.json);
     }
 
-    const musicKey = key.audio[nextLevelData.music];
+    const musicKey = KEY.AUDIO[nextLevelData.music];
     if (!this.cache.audio.exists(musicKey)) {
       this.load.audio(musicKey, `audio/${nextLevelData.music}.ogg`);
     }
@@ -248,7 +248,7 @@ export default class Game extends Phaser.Scene {
   private invertPlayers() {
     this.activePlayer =
       this.activePlayer === PlayerType.A ? PlayerType.B : PlayerType.A;
-    this.sound.play(key.audio.win, { rate: 1.5, volume: 0.5 });
+    this.sound.play(KEY.AUDIO.WIN, { rate: 1.5, volume: 0.5 });
     this.playerA.toggleInversion();
     this.playerB.toggleInversion();
     sendEvent('invert', { level: this.levelData.level });
@@ -282,13 +282,13 @@ export default class Game extends Phaser.Scene {
       playerA,
       playerB,
       () => {
-        this.sound.play(key.audio.win, { rate: 3, volume: 0.5 });
+        this.sound.play(KEY.AUDIO.WIN, { rate: 3, volume: 0.5 });
         const { level } = this.levelData;
         sendEvent('level_end', {
           level,
           time: Date.now() - this.levelStartTime,
         });
-        this.scene.start(key.scene.game, {
+        this.scene.start(KEY.SCENE.GAME, {
           activePlayer: this.activePlayer,
           level: level + 1,
         });
@@ -306,7 +306,7 @@ export default class Game extends Phaser.Scene {
       this.add
         .text(32, 32, this.levelData.text, {
           font: '18px monospace',
-          color: color.black,
+          color: COLOR.black,
         })
         .setScrollFactor(0);
     }
@@ -323,7 +323,7 @@ export default class Game extends Phaser.Scene {
         `Level ${String(this.levelData.level)}`,
         {
           font: '18px monospace',
-          color: color.white,
+          color: COLOR.white,
         },
       )
       .setScrollFactor(0);
@@ -336,7 +336,7 @@ export default class Game extends Phaser.Scene {
     if (this.levelData.level > 1) {
       return;
     }
-    [color.white, color.black].forEach((textColor) => {
+    [COLOR.white, COLOR.black].forEach((textColor) => {
       const text = this.add
         .text(map.widthInPixels / 2, map.heightInPixels / 2, 'INVERSION', {
           font: '180px Arial',
@@ -344,7 +344,7 @@ export default class Game extends Phaser.Scene {
         })
         .setOrigin(0.5)
         .setScrollFactor(0);
-      if (textColor === color.black) {
+      if (textColor === COLOR.black) {
         text.setCrop(0, 0, 495, map.heightInPixels);
       }
     });
@@ -370,7 +370,7 @@ export default class Game extends Phaser.Scene {
       // Flag that the player is dead so that we can stop update from running in the future
       this.isPlayerDead = true;
 
-      this.sound.play(key.audio.lose, { volume: 0.5 });
+      this.sound.play(KEY.AUDIO.LOSE, { volume: 0.5 });
       this.cameras.main.shake(100, 0.05);
       this.cameras.main.fade(250, 0, 0, 0);
 

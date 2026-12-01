@@ -1,4 +1,4 @@
-export const color = {
+export const COLOR = {
   black: '#1d212d',
   blueHex: 0x01fff1,
   redHex: 0xff5078,

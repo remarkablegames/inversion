@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 
-import { color, key } from '../data';
+import { COLOR, KEY } from '../constants';
 
 enum Animation {
   Idle = 'Idle',
@@ -28,7 +28,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     y: number,
     isInverted: boolean,
     playerType: PlayerType,
-    texture = key.spritesheet.player,
+    texture = KEY.SPRITESHEET.PLAYER,
     frame = 0,
   ) {
     super(scene, x, y, texture, frame);
@@ -85,7 +85,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
    */
   private toggleTint(isTinted: boolean) {
     if (isTinted) {
-      this.setTint(color.blueHex);
+      this.setTint(COLOR.blueHex);
     } else {
       this.clearTint();
     }
@@ -112,7 +112,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     if (!anims.exists(Animation.Idle)) {
       anims.create({
         key: Animation.Idle,
-        frames: anims.generateFrameNumbers(key.spritesheet.player, {
+        frames: anims.generateFrameNumbers(KEY.SPRITESHEET.PLAYER, {
           start: 0,
           end: 3,
         }),
@@ -124,7 +124,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     if (!anims.exists(Animation.Run)) {
       anims.create({
         key: Animation.Run,
-        frames: anims.generateFrameNumbers(key.spritesheet.player, {
+        frames: anims.generateFrameNumbers(KEY.SPRITESHEET.PLAYER, {
           start: 8,
           end: 15,
         }),
@@ -159,7 +159,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     // Only allow the player to jump if they are on the ground
     if (onGround && (cursors.up.isDown || cursors.w.isDown)) {
       this.setVelocityY(-500);
-      this.scene.sound.play(key.audio.jump, { volume: 0.5 });
+      this.scene.sound.play(KEY.AUDIO.JUMP, { volume: 0.5 });
     }
 
     // Update the animation/texture based on the state of the player
@@ -171,7 +171,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
       }
     } else {
       this.anims.stop();
-      this.setTexture(key.spritesheet.player, 10);
+      this.setTexture(KEY.SPRITESHEET.PLAYER, 10);
     }
   }
 }
