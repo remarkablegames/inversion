@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 
 import * as audio from '../assets/audio';
-import { AudioKey, color, key, levels } from '../data';
+import { type AudioKey, color, key, levels } from '../data';
 import { Player, PlayerType } from '../sprites';
 import { sendEvent } from '../utils/analytics';
 
@@ -16,7 +16,7 @@ export default class Game extends Phaser.Scene {
     text: string;
   };
   private levelStartTime!: number;
-  private music!: Phaser.Sound.BaseSound;
+  private music?: Phaser.Sound.BaseSound | Phaser.Sound.NoAudioSound;
   private playerA!: Player;
   private playerB!: Player;
   private spikeGroup!: Phaser.Physics.Arcade.StaticGroup;
@@ -54,7 +54,7 @@ export default class Game extends Phaser.Scene {
    * Preloads map and music.
    */
   preload() {
-    this.tilemapKey = key.tilemap.map + this.levelData.level;
+    this.tilemapKey = `${key.tilemap.map}${String(this.levelData.level)}`;
     this.load.tilemapTiledJSON(this.tilemapKey, this.levelData.json);
     this.load.audio(
       key.audio[this.levelData.music],
@@ -82,7 +82,10 @@ export default class Game extends Phaser.Scene {
     const tiles = map.addTilesetImage(
       '0x72-industrial-tileset-32px-extruded',
       key.image.tiles,
-    )!;
+    );
+    if (!tiles) {
+      throw new Error('Failed to add tileset image');
+    }
 
     this.groundLayer = map.createLayer(
       'Ground',
@@ -114,13 +117,15 @@ export default class Game extends Phaser.Scene {
 
         // The map has spikes rotated in Tiled (z key), so parse out that angle to the correct body placement
         spike.rotation = tile.rotation;
-        const spikeBody = spike.body!;
-        if (spike.angle === 0) {
-          spikeBody.setSize(32, 6).setOffset(0, 26);
-        } else if (spike.angle === -90) {
-          spikeBody.setSize(6, 32).setOffset(26, 0);
-        } else if (spike.angle === 90) {
-          spikeBody.setSize(6, 32).setOffset(0, 0);
+        const spikeBody = spike.body;
+        if (spikeBody instanceof Phaser.Physics.Arcade.Body) {
+          if (spike.angle === 0) {
+            spikeBody.setSize(32, 6).setOffset(0, 26);
+          } else if (spike.angle === -90) {
+            spikeBody.setSize(6, 32).setOffset(26, 0);
+          } else if (spike.angle === 90) {
+            spikeBody.setSize(6, 32).setOffset(0, 0);
+          }
         }
 
         this.groundLayer.removeTileAt(tile.x, tile.y);
@@ -147,11 +152,16 @@ export default class Game extends Phaser.Scene {
     this.renderLevel(map);
     this.renderTitle(map);
 
-    const inputKeyboard = this.input.keyboard!;
+    const inputKeyboard = this.input.keyboard;
+    if (!inputKeyboard) {
+      throw new Error('Keyboard input is not available');
+    }
 
     // invert
     ['keydown-SPACE', 'keydown-I'].forEach((event) =>
-      inputKeyboard.on(event, this.invertPlayers, this),
+      inputKeyboard.on(event, () => {
+        this.invertPlayers();
+      }),
     );
 
     // restart
@@ -221,10 +231,10 @@ export default class Game extends Phaser.Scene {
         (object) => object.name === `Spawn${playerType}`,
       );
 
-      this[`player${playerType}` as 'playerA' | 'playerB'] = new Player(
+      this[`player${playerType}`] = new Player(
         this,
-        spawnPoint?.x || 0,
-        spawnPoint?.y || 0,
+        spawnPoint?.x ?? 0,
+        spawnPoint?.y ?? 0,
         this.activePlayer !== playerType, // inverted
         playerType,
       );
@@ -274,10 +284,15 @@ export default class Game extends Phaser.Scene {
    */
   private renderLevel(map: Phaser.Tilemaps.Tilemap) {
     this.add
-      .text(map.widthInPixels - 124, 32, `Level ${this.levelData.level}`, {
-        font: '18px monospace',
-        color: color.white,
-      })
+      .text(
+        map.widthInPixels - 124,
+        32,
+        `Level ${String(this.levelData.level)}`,
+        {
+          font: '18px monospace',
+          color: color.white,
+        },
+      )
       .setScrollFactor(0);
   }
 

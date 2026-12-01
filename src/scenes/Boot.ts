@@ -39,7 +39,7 @@ export default class Boot extends Phaser.Scene {
 
   private getLevel(): number {
     const searchParams = new URLSearchParams(location.search);
-    const level = parseInt(searchParams.get('level') || '');
+    const level = parseInt(searchParams.get('level') ?? '');
     if (!level || level < 1 || level > levels.length) {
       return 1;
     }

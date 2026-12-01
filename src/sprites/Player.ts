@@ -18,7 +18,7 @@ export enum PlayerType {
 }
 
 export class Player extends Phaser.Physics.Arcade.Sprite {
-  body!: Phaser.Physics.Arcade.Body;
+  declare body: Phaser.Physics.Arcade.Body;
   private cursors: Cursors;
   private isInverted: boolean;
 
@@ -95,9 +95,11 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
    * Track the arrow keys & WASD.
    */
   private createCursorKeys() {
-    return this.scene.input.keyboard!.addKeys(
-      'w,a,s,d,up,left,down,right',
-    ) as Cursors;
+    const keyboard = this.scene.input.keyboard;
+    if (!keyboard) {
+      throw new Error('Keyboard input is not available');
+    }
+    return keyboard.addKeys('w,a,s,d,up,left,down,right') as Cursors;
   }
 
   /**

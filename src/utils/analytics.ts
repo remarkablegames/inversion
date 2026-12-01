@@ -7,7 +7,7 @@ type EventName =
   | 'tutorial_begin'
   | 'tutorial_complete'
   | 'unlock_achievement'
-  | string;
+  | (string & {});
 
 /**
  * Sends Google Analytics event.
