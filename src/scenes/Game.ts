@@ -56,10 +56,10 @@ export default class Game extends Phaser.Scene {
   preload() {
     this.tilemapKey = `${KEY.TILEMAP.MAP}${String(this.levelData.level)}`;
     this.load.tilemapTiledJSON(this.tilemapKey, this.levelData.json);
-    this.load.audio(
-      KEY.AUDIO[this.levelData.music],
+    this.load.audio(KEY.AUDIO[this.levelData.music], [
       `audio/${this.levelData.music}.ogg`,
-    );
+      `audio/${this.levelData.music}.mp3`,
+    ]);
   }
 
   /**
@@ -209,7 +209,10 @@ export default class Game extends Phaser.Scene {
 
     const musicKey = KEY.AUDIO[nextLevelData.music];
     if (!this.cache.audio.exists(musicKey)) {
-      this.load.audio(musicKey, `audio/${nextLevelData.music}.ogg`);
+      this.load.audio(musicKey, [
+        `audio/${nextLevelData.music}.ogg`,
+        `audio/${nextLevelData.music}.mp3`,
+      ]);
     }
 
     if (this.load.list.size > 0) {

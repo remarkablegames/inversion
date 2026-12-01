@@ -27,9 +27,9 @@ export default class Boot extends Phaser.Scene {
       'tilesets/0x72-industrial-tileset-32px-extruded.png',
     );
 
-    this.load.audio(KEY.AUDIO.JUMP, 'audio/jump.ogg');
-    this.load.audio(KEY.AUDIO.LOSE, 'audio/lose.ogg');
-    this.load.audio(KEY.AUDIO.WIN, 'audio/win.ogg');
+    this.load.audio(KEY.AUDIO.JUMP, ['audio/jump.ogg', 'audio/jump.mp3']);
+    this.load.audio(KEY.AUDIO.LOSE, ['audio/lose.ogg', 'audio/lose.mp3']);
+    this.load.audio(KEY.AUDIO.WIN, ['audio/win.ogg', 'audio/win.mp3']);
   }
 
   create() {
