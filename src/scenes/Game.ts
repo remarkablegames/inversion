@@ -1,6 +1,5 @@
 import Phaser from 'phaser';
 
-import * as audio from '../assets/audio';
 import { type AudioKey, color, key, levels } from '../data';
 import { Player, PlayerType } from '../sprites';
 import { sendEvent } from '../utils/analytics';
@@ -11,7 +10,7 @@ export default class Game extends Phaser.Scene {
   private isPlayerDead!: boolean;
   private levelData!: {
     level: number;
-    json: object;
+    json: string;
     music: AudioKey;
     text: string;
   };
@@ -58,7 +57,7 @@ export default class Game extends Phaser.Scene {
     this.load.tilemapTiledJSON(this.tilemapKey, this.levelData.json);
     this.load.audio(
       key.audio[this.levelData.music],
-      audio[this.levelData.music].href,
+      `audio/${this.levelData.music}.ogg`,
     );
   }
 
@@ -204,7 +203,7 @@ export default class Game extends Phaser.Scene {
 
     const musicKey = key.audio[nextLevelData.music];
     if (!this.cache.audio.exists(musicKey)) {
-      this.load.audio(musicKey, audio[nextLevelData.music].href);
+      this.load.audio(musicKey, `audio/${nextLevelData.music}.ogg`);
     }
 
     if (this.load.list.size > 0) {
