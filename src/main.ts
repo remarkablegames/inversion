@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 
 import { COLOR } from './constants';
+import { setupPhone } from './pair';
 import scenes from './scenes';
 
 new Phaser.Game({
@@ -28,3 +29,5 @@ new Phaser.Game({
   },
   pixelArt: true,
 });
+
+setupPhone();
