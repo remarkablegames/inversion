@@ -14,3 +14,45 @@ body {
 .github-corner:hover > svg {
   opacity: 1;
 }
+
+#phone {
+  position: fixed;
+  z-index: 1;
+  top: 1vh;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(92vw, 24em);
+  max-height: 96vh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  background: #1d212d;
+  padding: 0.2em;
+  color: #fcfcfc;
+  text-align: center;
+  font: clamp(13px, 1.4vw, 18px) / 1.5 monospace;
+}
+
+#phone button {
+  font: inherit;
+  cursor: pointer;
+  border: 2px solid #01fff1;
+  padding: 0.25em 0.6em;
+  background: #1d212d;
+  color: #01fff1;
+  margin-inline: 0.25em;
+}
+
+#phone button:hover,
+#phone button:focus-visible {
+  background: #01fff1;
+  color: #1d212d;
+}
+
+#phone img:not([hidden]) {
+  display: block;
+  width: min(260px, 65vw, 55vh);
+  margin: auto;
+  background: white;
+  padding: 16px;
+}

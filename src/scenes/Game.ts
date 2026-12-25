@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 
 import { COLOR, KEY, LEVELS, TILE } from '../constants';
+import { phone } from '../phone';
 import { Player, PlayerType } from '../sprites';
 import type { AudioKey } from '../types';
 import { analytics } from '../utils';
@@ -170,7 +171,7 @@ export default class Game extends Phaser.Scene {
     );
 
     // restart
-    inputKeyboard.on('keydown-R', () => {
+    const restart = () => {
       analytics.send('level_start', {
         level: this.levelData.level,
         restart: 'input',
@@ -181,7 +182,10 @@ export default class Game extends Phaser.Scene {
         activePlayer: this.activePlayer,
         level: this.levelData.level,
       });
-    });
+    };
+    inputKeyboard.on('keydown-R', restart);
+    phone.play(this.levelData.level, this.invertPlayers.bind(this), restart);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, phone.pause.bind(phone));
 
     // start music loop
     if (!this.music) {

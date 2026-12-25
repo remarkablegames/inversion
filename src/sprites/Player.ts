@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 
 import { COLOR, KEY } from '../constants';
+import { phone } from '../phone';
 
 enum Animation {
   Idle = 'Idle',
@@ -144,12 +145,12 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     const invertedMultiplier = this.isInverted ? -1 : 1;
 
     // Apply horizontal acceleration when left/a or right/d are applied
-    if (cursors.left.isDown || cursors.a.isDown) {
+    if (cursors.left.isDown || cursors.a.isDown || phone.left) {
       this.setAccelerationX(-acceleration * invertedMultiplier);
       // No need to have a separate set of graphics for running to the left & to the right.
       // Instead we can just mirror the sprite
       this.setFlipX(isInverted ? false : true);
-    } else if (cursors.right.isDown || cursors.d.isDown) {
+    } else if (cursors.right.isDown || cursors.d.isDown || phone.right) {
       this.setAccelerationX(acceleration * invertedMultiplier);
       this.setFlipX(isInverted ? true : false);
     } else {
@@ -157,7 +158,7 @@ export class Player extends Phaser.Physics.Arcade.Sprite {
     }
 
     // Only allow the player to jump if they are on the ground
-    if (onGround && (cursors.up.isDown || cursors.w.isDown)) {
+    if (onGround && (cursors.up.isDown || cursors.w.isDown || phone.jump)) {
       this.setVelocityY(-500);
       this.scene.sound.play(KEY.AUDIO.JUMP, { volume: 0.5 });
     }
