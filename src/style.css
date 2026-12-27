@@ -20,14 +20,16 @@ body {
   z-index: 1;
   top: 1vh;
   left: 50%;
-  transform: translateX(-50%);
+  /* The Level 2 hint ends 34% across the fitted 2:1 canvas. */
+  transform: translateX(max(-50%, -15.5vw, -31vh));
   width: max-content;
-  max-width: min(92vw, 24em);
+  max-width: min(53vw, 106vh, 36ch);
   max-height: 96vh;
   overflow: auto;
   overflow-wrap: anywhere;
+  text-wrap: balance;
   background: #1d212d;
-  padding: 0.2em;
+  padding: min(0.2em, 0.25vh) 0.2em;
   color: #fcfcfc;
   text-align: center;
   font: clamp(13px, 1.4vw, 18px) / 1.5 monospace;
@@ -51,7 +53,7 @@ body {
 
 #phone img:not([hidden]) {
   display: block;
-  width: min(260px, 65vw, 55vh);
+  width: min(260px, 100% - 32px, 55vh);
   margin: auto;
   background: white;
   padding: 16px;
