@@ -61,8 +61,7 @@ export function setupPhone() {
       const opened = await createRoom({
         game: { id: 'inversion', name: 'Inversion' },
         relay: 'https://controller.plus',
-        fetchImpl: (url: string, init: RequestInit) =>
-          fetch(url, { ...init, signal }),
+        signal,
         maxPlayers: 1,
         localControllers: false,
       });

@@ -1,6 +1,10 @@
+/// <reference lib="dom" />
+
 import assert from 'node:assert/strict';
-import { EventEmitter } from 'node:events';
-import { test } from 'node:test';
+import { EventEmitter, once } from 'node:events';
+import { registerHooks } from 'node:module';
+import { mock, test } from 'node:test';
+import { setImmediate } from 'node:timers/promises';
 
 import { Phone } from './src/phone.ts';
 
@@ -75,4 +79,52 @@ void test('only the sender can give up the phone seat', () => {
   assert.equal(room.closed, false);
   leave('a');
   assert.equal(room.closed, true);
+});
+
+// Stand in for the hosted SDK while the room is waiting for its welcome.
+export const createRoom = mock.fn(({ signal }: { signal?: AbortSignal }) =>
+  once(new EventEmitter(), 'welcome', { signal }),
+);
+
+void test('End session aborts a pending room before it can bind', async (t) => {
+  const hooks = registerHooks({
+    resolve(specifier, context, next) {
+      if (specifier === 'https://controller.plus/sdk/src/relay-host.mjs')
+        return { url: import.meta.url, shortCircuit: true };
+      return next(specifier === './phone' ? './phone.ts' : specifier, context);
+    },
+  });
+  const buttons = new Map<string, () => void>();
+  const noop = () => undefined;
+  Object.assign(globalThis, {
+    window: { addEventListener: noop, setTimeout: noop, clearTimeout: noop },
+    document: {
+      querySelector: () => ({ addEventListener: noop, replaceChildren: noop }),
+      createElement: () => ({
+        textContent: '',
+        set onclick(click: () => void) {
+          buttons.set(this.textContent, click);
+        },
+      }),
+    },
+  });
+  t.after(() => {
+    hooks.deregister();
+    Reflect.deleteProperty(globalThis, 'document');
+    Reflect.deleteProperty(globalThis, 'window');
+  });
+
+  const { setupPhone } = await import('./src/pair.ts');
+  setupPhone();
+  buttons.get('Phone pad')?.();
+  buttons.get('Pair phone')?.();
+  await setImmediate();
+  const pending = createRoom.mock.calls[0];
+  assert.ok(pending);
+  const { signal } = pending.arguments[0];
+  assert.ok(!signal?.aborted);
+  buttons.get('End session')?.();
+  assert.ok(signal?.aborted);
+  assert.ok(pending.result);
+  await assert.rejects(pending.result, { name: 'AbortError' });
 });
